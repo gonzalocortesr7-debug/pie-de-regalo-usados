@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIE DE REGALO · USADOS · Americar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+  :root {
+    --bg: #F5F6F8;
+    --card: #FFFFFF;
+    --border: #E5E7EB;
+    --border-strong: #D1D5DB;
+    --text: #0F172A;
+    --text-soft: #475569;
+    --text-mute: #94A3B8;
+    --navy: #1F3864;
+    --navy-light: #3A5A8C;
+    --gold: #C9974A;
+    --gold-soft: #F4E4C2;
+    --green: #16A34A;
+    --green-soft: #DCFCE7;
+    --red: #DC2626;
+    --red-soft: #FEE2E2;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --hover: #F8FAFC;
+    --accent: #A8324A;
+    --accent-soft: #FCE7EC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg); color: var(--text);
+    font-size: 14px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .mono { font-family: 'IBM Plex Mono', monospace; font-feature-settings: 'tnum'; }
+
+  /* Topbar */
+  .topbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-inner {
+    max-width: 1440px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-logo {
+    height: 32px;
+    width: auto;
+    display: block;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: var(--navy); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+  }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-text strong { font-size: 14px; font-weight: 600; color: var(--text); }
+  .brand-text span { font-size: 11px; color: var(--text-soft); }
+  .topbar-meta {
+    font-size: 12px; color: var(--text-soft);
+    font-family: 'IBM Plex Mono', monospace; display: flex; gap: 24px;
+  }
+  .topbar-meta span strong { color: var(--text); font-weight: 600; }
+  .seg-pills {
+    display: flex; gap: 4px;
+    background: var(--bg); border-radius: 6px; padding: 3px;
+  }
+  .seg-pills a {
+    padding: 6px 14px; font-size: 12px; font-weight: 500;
+    color: var(--text-soft); text-decoration: none;
+    border-radius: 4px; transition: all 0.15s;
+  }
+  .seg-pills a:hover { color: var(--text); }
+  .seg-pills a.active {
+    background: var(--accent); color: white;
+  }
+
+  /* Hero */
+  .hero { background: var(--card); border-bottom: 1px solid var(--border); padding: 32px; }
+  .hero-inner { max-width: 1440px; margin: 0 auto; }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+  .hero-eyebrow {
+    font-size: 11px; color: var(--accent); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 8px; font-weight: 600;
+  }
+  .hero-title {
+    font-size: 32px; font-weight: 700; color: var(--text);
+    margin-bottom: 4px; letter-spacing: -0.02em;
+  }
+  .hero-title .seg {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .hero-subtitle { font-size: 14px; color: var(--text-soft); }
+
+  .hero-summary {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 20px;
+    max-width: 480px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .hero-summary strong { color: var(--accent); font-weight: 700; }
+
+  .hero-tabs {
+    display: flex; gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin: 32px -32px -32px;
+    padding: 0 32px;
+    overflow-x: auto;
+  }
+  .hero-tab {
+    background: transparent; border: none;
+    padding: 12px 18px; font-size: 13px; font-weight: 500;
+    color: var(--text-soft); cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px; transition: all 0.15s;
+    font-family: inherit; white-space: nowrap;
+  }
+  .hero-tab:hover { color: var(--text); }
+  .hero-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Main */
+  main { max-width: 1440px; margin: 0 auto; padding: 32px; }
+
+  /* Filters */
+  .filters {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px 20px; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+  .filter-group { display: flex; align-items: center; gap: 8px; }
+  .filter-label {
+    font-size: 11px; color: var(--text-soft); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px;
+  }
+  .chip {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 14px;
+    font-size: 12px; font-weight: 500; color: var(--text-soft);
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
+  }
+  .chip:hover {
+    background: var(--hover); border-color: var(--border-strong); color: var(--text);
+  }
+  .chip.active {
+    background: var(--accent); color: white; border-color: var(--accent);
+  }
+  .chip-link {
+    background: transparent; border: none; color: var(--accent);
+    font-size: 12px; cursor: pointer; padding: 6px 12px;
+    font-weight: 500; text-decoration: underline;
+    text-underline-offset: 3px; font-family: inherit;
+  }
+  .filter-summary { margin-left: auto; font-size: 12px; color: var(--text-soft); }
+  .filter-summary strong { color: var(--text); font-weight: 600; }
+
+  /* KPI grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 12px; margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px; transition: all 0.15s;
+  }
+  .kpi:hover { border-color: var(--border-strong); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .kpi-label {
+    font-size: 11px; color: var(--text-soft); font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-size: 22px; font-weight: 700; color: var(--text);
+    letter-spacing: -0.02em; line-height: 1.1;
+    font-family: 'IBM Plex Mono', monospace; font-feature-settings: 'tnum';
+  }
+  .kpi-sub { font-size: 11px; color: var(--text-soft); margin-top: 4px; }
+  .kpi-delta {
+    font-size: 11px; font-weight: 600; padding: 2px 6px;
+    border-radius: 4px; display: inline-block; margin-top: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .delta-up { background: var(--green-soft); color: var(--green); }
+  .delta-down { background: var(--red-soft); color: var(--red); }
+  .delta-flat { background: var(--bg); color: var(--text-soft); }
+  .delta-accent { background: var(--accent-soft); color: var(--accent); }
+
+  /* Cards */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; margin-bottom: 24px; overflow: hidden;
+  }
+  .card-header {
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .card-title {
+    font-size: 16px; font-weight: 600; color: var(--text);
+    margin-bottom: 4px; letter-spacing: -0.01em;
+  }
+  .card-subtitle { font-size: 12px; color: var(--text-soft); }
+  .card-body { padding: 24px; }
+  .subtabs {
+    display: flex; gap: 2px;
+    background: var(--bg); padding: 3px; border-radius: 6px;
+  }
+  .subtab {
+    background: transparent; border: none;
+    padding: 6px 14px; font-size: 12px; font-weight: 500;
+    color: var(--text-soft); cursor: pointer; border-radius: 4px;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .subtab:hover { color: var(--text); }
+  .subtab.active {
+    background: var(--card); color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  .card-footer {
+    padding: 12px 24px; border-top: 1px solid var(--border);
+    background: var(--bg); font-size: 12px; color: var(--text-soft); line-height: 1.5;
+  }
+  .card-footer strong { color: var(--text); font-weight: 600; }
+
+  /* Insight callouts inside cards */
+  .insight {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .insight strong { color: var(--accent); font-weight: 600; }
+  .insight-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-top: 16px;
+  }
+  .insight-mini {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 4px; padding: 12px;
+  }
+  .insight-mini-lbl {
+    font-size: 10px; color: var(--text-soft); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .insight-mini-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px; font-weight: 700; color: var(--text);
+    line-height: 1.1;
+  }
+  .insight-mini-sub { font-size: 11px; color: var(--text-soft); margin-top: 4px; }
+
+  /* Two/three col */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .two-col > .card { margin-bottom: 0; }
+
+  /* Charts */
+  .chart-wrap { position: relative; height: 320px; }
+  .chart-wrap.tall { height: 400px; }
+  .chart-wrap.short { height: 240px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    text-align: left; font-size: 11px; font-weight: 600;
+    color: var(--text-soft); text-transform: uppercase;
+    letter-spacing: 0.04em; padding: 10px 12px;
+    border-bottom: 1px solid var(--border); background: var(--bg);
+  }
+  thead th.right { text-align: right; }
+  tbody td {
+    padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle;
+  }
+  tbody tr { transition: background 0.15s; }
+  tbody tr:hover { background: var(--hover); }
+  tbody tr:last-child td { border-bottom: none; }
+  td.right { text-align: right; }
+  td.mono { font-family: 'IBM Plex Mono', monospace; font-feature-settings: 'tnum'; font-weight: 500; }
+  td.rank {
+    width: 32px; color: var(--text-mute); font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  td.rank-1 { color: var(--accent); font-weight: 700; }
+  td.rank-2 { color: var(--accent); opacity: 0.85; font-weight: 700; }
+  td.rank-3 { color: var(--accent); opacity: 0.7; font-weight: 700; }
+  .bar-cell { width: 220px; }
+  .bar-track {
+    height: 6px; background: var(--bg);
+    border-radius: 3px; overflow: hidden; border: 1px solid var(--border);
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent), var(--accent));
+    opacity: 0.85;
+    border-radius: 3px;
+    transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .bar-cell-inner {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .bar-cell-meta {
+    font-size: 10px; color: var(--text-mute);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* Problematic row highlighting (when sorting by penalty metrics) */
+  tbody tr.row-problem {
+    background: rgba(220, 38, 38, 0.04);
+  }
+  tbody tr.row-problem:hover {
+    background: rgba(220, 38, 38, 0.08);
+  }
+  tbody tr.row-problem td:first-child {
+    box-shadow: inset 3px 0 0 var(--red);
+  }
+  tbody tr.row-problem td.mono.right.metric-active {
+    color: var(--red);
+    font-weight: 700;
+  }
+  tbody tr.row-problem td strong {
+    color: var(--red);
+  }
+  tbody tr.row-problem .bar-fill {
+    background: var(--red);
+  }
+  tbody tr.row-problem .rank-cls,
+  tbody tr.row-problem td.rank {
+    color: var(--red) !important;
+  }
+  /* Warning badge in column header when active */
+  thead th.metric-warning::after {
+    content: ' ⚠';
+    color: var(--red);
+    font-size: 10px;
+  }
+  /* Sort indicator */
+  thead th.metric-sorting {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .warning-banner {
+    background: rgba(220, 38, 38, 0.06);
+    border-left: 3px solid var(--red);
+    color: var(--text);
+    padding: 10px 16px;
+    font-size: 12px;
+    border-radius: 0;
+    display: none;
+    margin-top: 0;
+  }
+  .warning-banner.active { display: block; }
+  .warning-banner strong { color: var(--red); font-weight: 700; }
+  .warning-banner-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .table-controls {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    background: var(--bg); display: flex; gap: 12px; align-items: center;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 12px; font-size: 12px;
+    color: var(--text); font-family: inherit;
+    min-width: 200px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+  .row-count {
+    margin-left: auto; font-size: 11px; color: var(--text-soft);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* Heatmap */
+  .heatmap { margin: 16px 0; }
+  .heatmap-header {
+    display: grid; grid-template-columns: 100px repeat(31, 1fr);
+    gap: 3px; margin-bottom: 4px;
+  }
+  .heatmap-header > div {
+    font-size: 9px; color: var(--text-mute); text-align: center;
+    font-family: 'IBM Plex Mono', monospace; padding-top: 4px;
+  }
+  .heatmap-row {
+    display: grid; grid-template-columns: 100px repeat(31, 1fr);
+    gap: 3px; margin-bottom: 3px;
+  }
+  .heatmap-row-label {
+    font-size: 12px; color: var(--text); font-weight: 500;
+    display: flex; align-items: center; padding-right: 12px;
+  }
+  .heat-cell {
+    aspect-ratio: 1; background: var(--bg); border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+    font-weight: 500; color: var(--text-mute);
+    cursor: pointer; transition: all 0.15s; position: relative;
+  }
+  .heat-cell:hover {
+    transform: scale(1.4); z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .heat-cell[data-i="0"] { background: var(--bg); }
+  .heat-cell[data-i="1"] { background: #F4E4C2; color: #8A6A2C; }
+  .heat-cell[data-i="2"] { background: #E5C683; color: #6B4F1A; }
+  .heat-cell[data-i="3"] { background: #D9AC5C; color: white; }
+  .heat-cell[data-i="4"] { background: var(--gold); color: white; }
+  .heat-cell[data-i="5"] { background: #A87A30; color: white; }
+  .heat-cell .tooltip {
+    position: absolute; bottom: calc(100% + 6px); left: 50%;
+    transform: translateX(-50%); background: var(--text);
+    color: white; padding: 6px 10px; border-radius: 4px;
+    font-size: 11px; font-weight: 400; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 0.15s;
+    z-index: 20; font-family: 'IBM Plex Mono', monospace;
+  }
+  .heat-cell:hover .tooltip { opacity: 1; }
+  .heatmap-legend {
+    display: flex; align-items: center; gap: 8px; margin-top: 16px;
+    font-size: 11px; color: var(--text-soft);
+  }
+  .legend-cells { display: flex; gap: 3px; }
+  .legend-cells .heat-cell { width: 14px; height: 14px; cursor: default; }
+  .legend-cells .heat-cell:hover { transform: none; box-shadow: none; }
+
+  /* Tercio cards */
+  .tercio-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px; margin-top: 16px;
+  }
+  .tercio {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 16px;
+  }
+  .tercio.featured { background: var(--accent-soft); border-color: var(--accent); }
+  .tercio-lbl {
+    font-size: 11px; color: var(--text-soft); font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
+  }
+  .tercio.featured .tercio-lbl { color: var(--accent); }
+  .tercio-val {
+    font-size: 28px; font-weight: 700; color: var(--text);
+    font-family: 'IBM Plex Mono', monospace; line-height: 1;
+  }
+  .tercio.featured .tercio-val { color: var(--accent); }
+  .tercio-sub { font-size: 11px; color: var(--text-soft); margin-top: 4px; }
+  .tercio-bar {
+    height: 4px; background: var(--card); border-radius: 2px;
+    margin-top: 12px; overflow: hidden;
+  }
+  .tercio-bar-fill {
+    height: 100%; background: var(--navy); border-radius: 2px;
+    transition: width 0.8s ease;
+  }
+  .tercio.featured .tercio-bar-fill { background: var(--accent); }
+
+  /* Conclusions */
+  .conclusions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .conc {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px;
+    display: flex; gap: 16px;
+  }
+  .conc-num {
+    flex-shrink: 0; width: 36px; height: 36px;
+    background: var(--accent); color: white; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .conc-content h4 {
+    font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--text);
+  }
+  .conc-content p {
+    font-size: 13px; color: var(--text-soft); line-height: 1.55;
+  }
+  .conc-content p strong { color: var(--text); font-weight: 600; }
+
+  /* Hidden / view */
+  .hidden { display: none !important; }
+
+  footer {
+    border-top: 1px solid var(--border); background: var(--card);
+    padding: 24px 32px; margin-top: 48px;
+    font-size: 12px; color: var(--text-soft); text-align: center;
+  }
+  footer strong { color: var(--text); font-weight: 600; }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .insight-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .topbar-meta { display: none; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .conclusions { grid-template-columns: 1fr; }
+    main { padding: 16px; }
+    .heatmap-row, .heatmap-header { grid-template-columns: 80px repeat(31, 1fr); }
+    .bar-cell { display: none; }
+    .tercio-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="brand-logo" src="data:image/png;base64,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" alt="Americar">
+      <div class="brand-text">
+        <strong>Productos Digitales · TIO</strong>
+        <span>Dashboard Pie de Regalo</span>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span><strong>Q1 2026</strong> · Ene–Mar</span>
+      <span class="seg-meta-text"></span>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <div class="hero-eyebrow">USADOS · ANÁLISIS COMERCIAL</div>
+        <h1 class="hero-title">PIE DE REGALO · <span class="seg">USADOS</span></h1>
+        <div class="hero-subtitle">4.857 oportunidades · 193 con Regalo PIE · $202 MM entregados · Q1 2026 (Enero – Marzo)</div>
+      </div>
+      <div class="hero-summary">En el primer trimestre de 2026, de los <strong>4.857</strong> USADOS facturados, solo <strong>193</strong> (3,97%) usaron Regalo PIE — totalizando <strong>$202 MM</strong>. Penetración 4,8x menor que NUEVOS pero con peso 3,4x mayor cuando se aplica.</div>
+    </div>
+    <div class="hero-tabs">
+      <button class="hero-tab active" data-view="general">Visión general</button>
+
+      <button class="hero-tab" data-view="sucursal">Ranking por Sucursal</button>
+      <button class="hero-tab" data-view="responsable">Ranking por Responsable</button>
+      <button class="hero-tab" data-view="temporal">Concentración temporal</button>
+      <button class="hero-tab" data-view="conclusiones">Conclusiones</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============ FILTERS ============ -->
+  <div class="filters">
+    <div class="filter-group">
+      <span class="filter-label">Mes</span>
+      <button class="chip active" data-month="all">Todos</button>
+      <button class="chip" data-month="0">Enero</button>
+      <button class="chip" data-month="1">Febrero</button>
+      <button class="chip" data-month="2">Marzo</button>
+    </div>
+    <button class="chip-link" id="resetFilters">Limpiar</button>
+    <div class="filter-summary">
+      Mostrando <strong id="summaryCount">4.857</strong> oportunidades ·
+      <strong id="summaryPie">193</strong> con Regalo PIE ·
+      Penetración <strong id="summaryPen">3,97%</strong>
+    </div>
+  </div>
+
+  <!-- ============ VIEW: GENERAL ============ -->
+  <div class="view" data-view="general">
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Oportunidades</div>
+        <div class="kpi-value" id="k-opps">4.857</div>
+        <div class="kpi-sub">facturadas en el período</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Con Regalo PIE</div>
+        <div class="kpi-value" id="k-opps-pie">193</div>
+        <div class="kpi-sub" id="k-pen-sub">3,97% del total</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Monto PIE total</div>
+        <div class="kpi-value" id="k-monto-pie">$202 MM</div>
+        <div class="kpi-sub">bonificación entregada</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Monto facturado</div>
+        <div class="kpi-value" id="k-monto-fact">$63,34 B</div>
+        <div class="kpi-sub">facturación total</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">PIE promedio</div>
+        <div class="kpi-value" id="k-pie-avg">$1 MM</div>
+        <div class="kpi-sub">por opp. con PIE</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Factura promedio</div>
+        <div class="kpi-value" id="k-fact-avg">$11 MM</div>
+        <div class="kpi-sub">en opp. con PIE</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">% PIE / Factura (con PIE)</div>
+        <div class="kpi-value" id="k-pct-cp">9,19%</div>
+        <div class="kpi-sub">peso del PIE en opp. con PIE</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">% PIE / Facturación total</div>
+        <div class="kpi-value" id="k-pct-tot">0,32%</div>
+        <div class="kpi-sub">sobre facturación del segmento</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Mejor mes (penetración)</div>
+        <div class="kpi-value" id="k-best">Marzo</div>
+        <div class="kpi-sub" id="k-best-sub">5,87% · 83 ops</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Concentración cierre</div>
+        <div class="kpi-value" id="k-cierre">36%</div>
+        <div class="kpi-delta delta-down">últimos 10 días del mes</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Volumen y conversión mensual</div>
+          <div class="card-subtitle">Evolutivo de oportunidades, transacciones con PIE y monto bonificado.</div>
+        </div>
+        <div class="subtabs" id="evolTabs">
+          <button class="subtab active" data-chart="volPen">Volumen y penetración</button>
+          <button class="subtab" data-chart="monto">Monto Regalo PIE</button>
+          <button class="subtab" data-chart="ratio">% PIE / Factura</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-wrap"><canvas id="chartEvol"></canvas></div>
+        <div class="insight" id="evolInsight"><strong>Crecimiento del segmento:</strong> la penetración pasa de <strong>3,27%</strong> en enero a <strong>5,87%</strong> en marzo (+2.6 pp). El monto entregado en marzo (<strong>$66 MM</strong>) es un -18% sobre enero.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Distribución del % PIE / Factura por oportunidad</div>
+          <div class="card-subtitle">¿Qué peso tiene el PIE en relación al monto factura del vehículo? — solo opp. con PIE.</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-wrap short"><canvas id="chartRatioDist"></canvas></div>
+        <div class="insight" id="ratioInsight">El rango más frecuente es <strong>>10%</strong> con <strong>105</strong> oportunidades (54,4% de las opp. con PIE). El % PIE/Factura promedio (en opp. con PIE) es <strong>9,19%</strong>.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ VIEW: MARCA ============ -->
+
+
+  <!-- ============ VIEW: SUCURSAL ============ -->
+  <div class="view hidden" data-view="sucursal">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Ranking por sucursal</div>
+          <div class="card-subtitle">44 sucursales con muestra ≥ 10 oportunidades. <strong>En rojo</strong> aparecen las sucursales sobre la mediana del orden activo.</div>
+        </div>
+        <div class="subtabs" id="sucSortTabs">
+          <button class="subtab active" data-sort="montoPie">Por monto PIE</button>
+          <button class="subtab" data-sort="pctPenetracion">Por % penetración</button>
+          <button class="subtab" data-sort="pctPieFactura">Por % PIE / Factura</button>
+        </div>
+      </div>
+      <div class="table-controls">
+        <input type="text" class="search-input" id="sucSearch" placeholder="Buscar sucursal…">
+        <span class="row-count" id="sucRowCount"></span>
+      </div>
+      <div class="warning-banner" id="sucWarning">
+        <span class="warning-banner-dot"></span><strong>Las sucursales en rojo</strong> <span class="warning-banner-text"></span>
+      </div>
+      <div class="card-body" style="padding: 0; max-height: 700px; overflow-y: auto;">
+        <table>
+          <thead style="position: sticky; top: 0;">
+            <tr>
+              <th></th>
+              <th>Sucursal</th>
+              <th class="bar-cell">Distribución</th>
+              <th class="right">Monto PIE</th>
+              <th class="right">Opp. con PIE</th>
+              <th class="right" id="sucThPen">% Penetración</th>
+              <th class="right" id="sucThPie">% PIE / Factura</th>
+              <th class="right">PIE prom.</th>
+            </tr>
+          </thead>
+          <tbody id="sucTbody"></tbody>
+        </table>
+      </div>
+      <div class="card-footer">
+        <strong>Mínimo de muestra:</strong> ≥ <span id="suc-threshold"></span> oportunidades. Al ordenar por <strong>% Penetración</strong> o <strong>% PIE / Factura</strong>, las sucursales más problemáticas (≥ 2x el promedio del segmento) se marcan en rojo.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIEW: RESPONSABLE ============ -->
+  <div class="view hidden" data-view="responsable">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Ranking por responsable</div>
+          <div class="card-subtitle">219 responsables con muestra ≥ 5 oportunidades. <strong>En rojo</strong> aparecen los responsables sobre la mediana del orden activo.</div>
+        </div>
+        <div class="subtabs" id="respSortTabs">
+          <button class="subtab active" data-sort="montoPie">Por monto PIE</button>
+          <button class="subtab" data-sort="pctPenetracion">Por % penetración</button>
+          <button class="subtab" data-sort="pctPieFactura">Por % PIE / Factura</button>
+        </div>
+      </div>
+      <div class="table-controls">
+        <input type="text" class="search-input" id="respSearch" placeholder="Buscar responsable…">
+        <span class="row-count" id="respRowCount"></span>
+      </div>
+      <div class="warning-banner" id="respWarning">
+        <span class="warning-banner-dot"></span><strong>Los responsables en rojo</strong> <span class="warning-banner-text"></span>
+      </div>
+      <div class="card-body" style="padding: 0; max-height: 700px; overflow-y: auto;">
+        <table>
+          <thead style="position: sticky; top: 0;">
+            <tr>
+              <th></th>
+              <th>Responsable</th>
+              <th class="bar-cell">Distribución</th>
+              <th class="right">Monto PIE</th>
+              <th class="right">Opp. con PIE</th>
+              <th class="right" id="respThPen">% Penetración</th>
+              <th class="right" id="respThPie">% PIE / Factura</th>
+              <th class="right">PIE prom.</th>
+            </tr>
+          </thead>
+          <tbody id="respTbody"></tbody>
+        </table>
+      </div>
+      <div class="card-footer">
+        <strong>Mínimo de muestra:</strong> ≥ <span id="resp-threshold"></span> oportunidades. Use el buscador para filtrar por nombre. Al ordenar por <strong>% Penetración</strong> o <strong>% PIE / Factura</strong>, las filas más problemáticas (≥ 2x el promedio del segmento) se marcan en rojo.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIEW: TEMPORAL ============ -->
+  <div class="view hidden" data-view="temporal">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Concentración temporal · ¿cuándo se crean los Regalos PIE?</div>
+          <div class="card-subtitle">Día del mes (creación) × mes de facturación. Color más oscuro = mayor concentración.</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="heatmap" id="heatmap"></div>
+        <div class="heatmap-legend">
+          <span>Menos transacciones</span>
+          <div class="legend-cells">
+            <div class="heat-cell" data-i="0"></div>
+            <div class="heat-cell" data-i="1"></div>
+            <div class="heat-cell" data-i="2"></div>
+            <div class="heat-cell" data-i="3"></div>
+            <div class="heat-cell" data-i="4"></div>
+            <div class="heat-cell" data-i="5"></div>
+          </div>
+          <span>Más transacciones</span>
+        </div>
+        <div class="tercio-grid" id="tercioGrid"></div>
+        <div class="insight" id="tercioInsight"><strong>Distribución relativamente uniforme:</strong> 18,5% en inicio (1-10), 45,6% en medio (11-20) y 35,9% en cierre (21-31). A diferencia de NUEVOS, en este segmento el PIE no presenta concentración de cierre de mes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIEW: CONCLUSIONES ============ -->
+  <div class="view hidden" data-view="conclusiones">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Conclusiones del segmento USADOS</div>
+          <div class="card-subtitle">Hallazgos más relevantes del análisis Q1 2026.</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="conclusions">
+
+        <div class="conc">
+          <div class="conc-num">01</div>
+          <div class="conc-content">
+            <h4>Penetración marginal del 3,97% — el PIE no es la herramienta principal</h4>
+            <p>Solo <strong>193</strong> de las 4.857 oportunidades USADOS usan Regalo PIE. La penetración es <strong>4,8x menor</strong> que en NUEVOS (3,97% vs 19,24%). El segmento prioriza otras herramientas comerciales (descuento directo, ajuste de tasación, financiamiento).</p>
+          </div>
+        </div>
+        <div class="conc">
+          <div class="conc-num">02</div>
+          <div class="conc-content">
+            <h4>Cuando se aplica, el PIE pesa 9,19% del valor del vehículo</h4>
+            <p>Aunque la penetración es baja, las operaciones que <em>sí</em> usan PIE en USADOS lo hacen con <strong>9,19%</strong> del monto factura — <strong>3,4x mayor</strong> que en NUEVOS (2,72%). Indica uso reservado para casos puntuales de mayor impacto comercial.</p>
+          </div>
+        </div>
+        <div class="conc">
+          <div class="conc-num">03</div>
+          <div class="conc-content">
+            <h4>PIE promedio de $1 MM — 1,8x el de NUEVOS</h4>
+            <p>El ticket promedio de PIE en USADOS es <strong>$1 MM</strong>, frente a $572 K en NUEVOS. Combinado con factura promedio menor (<strong>$11 MM</strong>), el impacto relativo por operación es muy alto.</p>
+          </div>
+        </div>
+        <div class="conc">
+          <div class="conc-num">04</div>
+          <div class="conc-content">
+            <h4>Usados Movicenter A. Vespucio 1155 concentra 47,6% del monto USADOS</h4>
+            <p><strong>Usados Movicenter A. Vespucio 1155</strong> aporta $96 MM en Regalo PIE — la sucursal con mayor monto del segmento. Las 3 sucursales top concentran <strong>$141 MM</strong> (69,7% del PIE USADOS).</p>
+          </div>
+        </div>
+        <div class="conc">
+          <div class="conc-num">05</div>
+          <div class="conc-content">
+            <h4>Mayor penetración: Usados Movicenter A. Vespucio 1155 con 13,3%</h4>
+            <p><strong>Usados Movicenter A. Vespucio 1155</strong> aplica PIE en 71 de sus 534 operaciones — <strong>3.3x</strong> el benchmark del segmento (3,97%). En USADOS esta tasa ya es notablemente alta y merece auditoría dedicada.</p>
+          </div>
+        </div>
+        <div class="conc">
+          <div class="conc-num">06</div>
+          <div class="conc-content">
+            <h4>Sin concentración de cierre de mes — patrón distinto a NUEVOS</h4>
+            <p>A diferencia de NUEVOS, en USADOS el Regalo PIE NO se concentra al cierre. La distribución temporal es: <strong>18,5%</strong> en inicio (días 1-10), <strong>45,6%</strong> en medio (11-20) y <strong>35,9%</strong> en cierre (21-31). El uso es relativamente uniforme con leve peak en mediados de mes — sugiere que en USADOS no se usa como herramienta de cumplimiento de meta.</p>
+          </div>
+        </div>
+        <div class="conc">
+          <div class="conc-num">07</div>
+          <div class="conc-content">
+            <h4>5 responsables con uso intensivo (>30% penetración)</h4>
+            <p>En USADOS, la barra del 30% ya es relevante (vs benchmark de 3,97% del segmento). El líder es <strong>Leandro Antonio Alfonzo Marin</strong> con 55,0% (11 de 20 ops). Auditar si responde a estrategia comercial autorizada o sesgo individual.</p>
+          </div>
+        </div>
+        <div class="conc">
+          <div class="conc-num">08</div>
+          <div class="conc-content">
+            <h4>Recomendación: política diferenciada por segmento</h4>
+            <p>Dado que NUEVOS y USADOS muestran patrones tan distintos (penetración 4,8x, peso por operación 3,4x, sin concentración de cierre), conviene definir reglas y topes específicos para cada segmento. En USADOS conviene un análisis caso a caso dado el alto ticket promedio (<strong>$1 MM</strong>).</p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Dashboard Pie de Regalo · USADOS</strong> · Q1 2026 (Enero – Marzo) · Productos Digitales e Innovación, TIO Americar · Confidencial — uso interno
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
